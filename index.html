@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Reset — 重新開始</title>
+<style>
+  :root{
+    --bg1: #FFF7F0;
+    --bg2: #F0F9FF;
+    --accent: #FF6B6B;
+    --muted:#6b7280;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans CJK TC", "Helvetica Neue", Arial;
+  }
+  html,body{height:100%;margin:0;}
+  body{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background: linear-gradient(135deg,var(--bg1),var(--bg2));
+    color:#2d2d2d;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{
+    width: min(720px,92vw);
+    background: linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,255,255,0.75));
+    border-radius:18px;
+    box-shadow: 0 10px 30px rgba(204,80,80,0.15);
+    padding:20px 28px;
+    overflow:hidden;
+  }
+  #scene-open > div { padding: 18px 18px 8px; }
+  .scene{
+    min-height:360px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+    text-align:center;
+    padding:18px;
+  }
+  .fade-in{ animation:fadeIn .9s ease both; }
+  @keyframes fadeIn{
+    from{opacity:0; transform:translateY(8px)}
+    to{opacity:1; transform:none}
+  }
+  h1{margin:0 0 10px; font-size:22px; font-weight:700; color:#C0392B;}
+  p.lead{margin:0 0 14px; color:#6e6e6e; line-height:1.5; font-size:16px;}
+  .btn{
+    display:inline-block;
+    padding:11px 22px;
+    border-radius:14px;
+    background:var(--accent);
+    color:white;
+    font-weight:700;
+    font-size:16px;
+    text-decoration:none;
+    cursor:pointer;
+    border:none;
+    box-shadow:0 6px 18px rgba(255,107,107,0.28);
+    transition: background-color 0.25s ease, transform .08s ease;
+  }
+  .btn:active{ transform: translateY(1px); }
+  .btn:hover, .btn:focus{ background: #ff5252; }
+  .btn.ghost{
+    background:transparent;
+    color:var(--accent);
+    border:2px solid var(--accent);
+    box-shadow:none;
+  }
+  .small{font-size:13px;color:#8a8a8a; margin-top:10px;}
+  .controls{ margin-top:12px; display:flex; gap:12px; justify-content:center; }
+  .countdown{
+    font-size: 56px;
+    font-weight:700;
+    color:var(--accent);
+    margin-bottom:10px;
+    user-select:none;
+  }
+  .subtext{
+    color:#7a7a7a;
+    margin-top:6px;
+    font-size: 18px;
+    user-select:none;
+  }
+  .skip{
+    position:absolute;
+    top:12px;
+    right:12px;
+    background:transparent;
+    border:none;
+    color:#aaa;
+    font-size:13px;
+    cursor:pointer;
+  }
+  .egg{
+    display:none;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    padding:20px;
+  }
+  .pulse{ animation:heartbeat 1.2s infinite; transform-origin:center; }
+  @keyframes heartbeat{
+    0%{transform:scale(1)}
+    30%{transform:scale(1.12)}
+    60%{transform:scale(1)}
+    100%{transform:scale(1)}
+  }
+  .heart { color: #e63946; font-size: 72px; user-select: none; line-height: 1; }
+  #animated-text {
+    font-size: 18.5px;
+    color: #444;
+    line-height: 1.3;
+    font-weight: 500;
+    max-width: 360px;
+    margin: 0 auto 12px;
+    min-height: auto;
+    white-space: pre-wrap;
+  }
+  #animated-text p.line {
+    margin: 2px 0;
+    padding: 0;
+    line-height: 1.25;
+  }
+  @keyframes fadeAndDrift {
+    0% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+    100% { opacity: 0; transform: translateY(-44px) scale(1.3); filter: blur(3px); }
+  }
+  .countdown.animate, .subtext.animate {
+    animation: fadeAndDrift 0.8s forwards;
+  }
+  #scene-done {
+    background: linear-gradient(135deg, #FFF5F4, #FFF0F0);
+    color: #a43b3b;
+    padding: 36px 20px;
+    border-radius: 18px;
+    box-shadow: 0 12px 28px rgba(230, 80, 80, 0.18);
+    text-align: center;
+  }
+  @media (max-width:460px){
+    .wrap{ padding:14px 16px; }
+    #animated-text{ max-width: 92vw; font-size:17px; }
+    .countdown{ font-size:48px; }
+    .heart{ font-size:60px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap" role="application" aria-labelledby="title">
+  <button class="skip" id="skipBtn" title="跳過儀式">跳過 ×</button>
+
+  <main id="main" class="scene" aria-live="polite">
+    <!-- SCENE: opening -->
+    <section id="scene-open" class="fade-in" aria-hidden="false">
+      <div>
+        <h1 id="title" style="margin-bottom:12px;">恩恩，有些話想跟妳說</h1>
+        <div id="animated-text">
+          <p class="line"></p>
+          <p class="line"></p>
+          <p class="line"></p>
+        </div>
+        <div class="controls" style="margin-top:10px;">
+          <button class="btn" id="startBtn" type="button">我願意</button>
+          <button class="btn ghost" id="laterBtn" type="button">我還沒準備好</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE: confirm -->
+    <section id="scene-confirm" style="display:none;" aria-hidden="true">
+      <div>
+        <h1>這不是要忘記一切，而是保留我們好的部分。</h1>
+        <p class="lead">讓不好的記憶留在過去，讓好的記憶陪著我們繼續往前走。</p>
+        <div class="controls">
+          <button class="btn" id="resetBtn" type="button">我願意</button>
+          <button class="btn ghost" id="backBtn" type="button">再想想</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE: countdown -->
+    <section id="scene-count" style="display:none;" aria-hidden="true">
+      <div>
+        <div class="countdown" id="countNum">3</div>
+        <div class="subtext" id="countText">不愉快的記憶，正在離開</div>
+      </div>
+    </section>
+
+    <!-- SCENE: done -->
+    <section id="scene-done" style="display:none;" aria-hidden="true">
+      <div>
+        <p class="small" style="font-size:20px; line-height:1.5; white-space:pre-line; margin:0 0 10px; color:#7a4a4a;">
+          希望你不後悔認識我
+          也真的快樂過
+        </p>
+        <div class="controls" style="margin-top:14px;">
+          <button class="btn" id="openEnvelopeBtn" type="button">打開信封</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE: egg -->
+    <section id="scene-egg" class="egg" style="display:none;" aria-hidden="true">
+      <div class="pulse heart">❤</div>
+      <p style="margin-top:14px;font-size:16px;color:#777">不論多久以後，都願妳笑得自在</p>
+    </section>
+  </main>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const sceneOpen = document.getElementById('scene-open');
+  const sceneConfirm = document.getElementById('scene-confirm');
+  const sceneCount = document.getElementById('scene-count');
+  const sceneDone = document.getElementById('scene-done');
+  const sceneEgg = document.getElementById('scene-egg');
+
+  const startBtn = document.getElementById('startBtn');
+  const laterBtn = document.getElementById('laterBtn');
+  const resetBtn = document.getElementById('resetBtn');
+  const backBtn = document.getElementById('backBtn');
+  const skipBtn = document.getElementById('skipBtn');
+  const countNum = document.getElementById('countNum');
+  const countText = document.getElementById('countText');
+  const openEnvelopeBtn = document.getElementById('openEnvelopeBtn');
+
+  const lines = [
+    "有些傷痛，不必永遠背負著。",
+    "有些記憶，可以輕輕放下。",
+    "當妳準備好了，讓不愉快停留在過去，讓我們重新開始，好嗎？"
+  ];
+  const container = document.getElementById('animated-text');
+  const paragraphs = container.querySelectorAll('.line');
+
+  function typeLine(lineIndex = 0) {
+    if (lineIndex >= lines.length) return;
+    const line = lines[lineIndex];
+    let charIndex = 0;
+    paragraphs[lineIndex].textContent = "";
+    function typeChar() {
+      if (charIndex < line.length) {
+        paragraphs[lineIndex].textContent += line[charIndex];
+        charIndex++;
+        setTimeout(typeChar, 90);
+      } else {
+        setTimeout(() => typeLine(lineIndex + 1), 700);
+      }
+    }
+    typeChar();
+  }
+  typeLine();
+
+  function showScene(showEl){
+    [sceneOpen,sceneConfirm,sceneCount,sceneDone,sceneEgg].forEach(el=>{
+      if(el === showEl){
+        el.style.display = (el === sceneEgg) ? 'flex' : 'block';
+        el.setAttribute('aria-hidden', 'false');
+        el.classList.add('fade-in');
+      } else {
+        el.style.display = 'none';
+        el.setAttribute('aria-hidden', 'true');
+        el.classList.remove('fade-in');
+      }
+    });
+  }
+
+  function pulseScreen(n){
+    document.documentElement.style.setProperty('--bg1', n%2===0 ? '#FFF6F7' : '#FFF7F0');
+  }
+
+  startBtn.addEventListener('click', () => { showScene(sceneConfirm); });
+  laterBtn.addEventListener('click', () => { alert('沒關係，想起來再來 ❤'); });
+  backBtn.addEventListener('click', () => { showScene(sceneOpen); });
+
+  resetBtn.addEventListener('click', () => {
+    showScene(sceneCount);
+    let n = 3;
+    function nextCount(){
+      if(n > 0){
+        countNum.textContent = n;
+        if(n === 2) countText.textContent = '剩下的，是笑的妳。';
+        else if(n === 1) countText.textContent = '把今天，當成全新的開始。';
+        else countText.textContent = '不愉快的記憶，正在離開';
+        countNum.classList.remove('animate');
+        countText.classList.remove('animate');
+        void countNum.offsetWidth;
+        void countText.offsetWidth;
+        setTimeout(() => {
+          countNum.classList.add('animate');
+          countText.classList.add('animate');
+          setTimeout(() => { n--; nextCount(); }, 800);
+        }, 3000);
+        pulseScreen(n);
+      } else {
+        countNum.textContent = '';
+        countText.textContent = '';
+        setTimeout(() => { showScene(sceneDone); }, 450);
+      }
+    }
+    nextCount();
+  });
+
+  skipBtn.addEventListener('click', () => { showScene(sceneDone); });
+  openEnvelopeBtn.addEventListener('click', () => { showScene(sceneEgg); });
+
+  showScene(sceneOpen);
+});
+</script>
+</body>
+</html>
